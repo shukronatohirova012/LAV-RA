@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e8">
+<title>LAVÉRA — Bakery & Patisserie</title>
+<style>
+:root{--bg:#f5f0e8;--card:#fffdf9;--text:#392d26;--muted:#89796e;--accent:#a77b52;--line:#e8ddd0;--shadow:0 14px 38px #392d2610}
+body.dark{--bg:#191817;--card:#252220;--text:#eee4d9;--muted:#b3a397;--accent:#c49a72;--line:#39332e;--shadow:0 14px 38px #0003}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;transition:background .3s,color .3s;overflow-x:hidden}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:27px;letter-spacing:5px;font-weight:bold}
+.logo small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:4px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{font:12px Arial;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--text);background:var(--text);color:var(--bg);padding:12px 17px;border-radius:2px;transition:transform .25s,opacity .25s,background .25s}
+.btn:hover{opacity:.86;transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.light{background:transparent;color:var(--text);border-color:var(--line)}
+.mobile-menu-btn{display:none;width:42px;height:42px;padding:9px;border:1px solid var(--line);background:transparent;flex-direction:column;justify-content:center;gap:5px}
+.mobile-menu-btn span{height:2px;width:100%;background:var(--text);transition:.3s}
+.mobile-menu-btn.active span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-menu-btn.active span:nth-child(2){opacity:0}
+.mobile-menu-btn.active span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.hero{min-height:590px;display:flex;align-items:center;padding:70px 9%;color:white;background:linear-gradient(90deg,rgba(20,15,12,.8),rgba(20,15,12,.12)),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1800') center/cover}
+.hero-content{max-width:570px;animation:fadeUp 1s both}
+.eyebrow{font:11px Arial;letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(45px,7vw,82px);font-weight:normal;line-height:1.05;margin:22px 0}
+.hero p{font:15px/1.8 Arial;color:#eee;margin-bottom:28px}
+.hero .eyebrow{color:#e3bd96}
+section{padding:75px 7%}
+.section-head{text-align:center;margin:0 auto 38px;max-width:700px}
+.section-head h2{font-size:40px;font-weight:normal;margin:12px 0}
+.section-head p{font:13px/1.8 Arial;color:var(--muted)}
+.catalog-tools{display:flex;gap:10px;max-width:700px;margin:0 auto}
+.catalog-tools input{flex:1;min-width:0}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0}
+.category{padding:10px 18px;border:1px solid var(--line);background:transparent;color:var(--text);transition:.25s}
+.category.active,.category:hover{background:var(--text);color:var(--bg)}
+input,select,textarea{padding:13px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:2px;width:100%}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:var(--card);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .35s,box-shadow .35s}
+.product:hover,.editorial-card:hover,.feature:hover,.review:hover{transform:translateY(-7px);box-shadow:0 18px 40px #0002}
+.product img{width:100%;height:235px;object-fit:cover;transition:transform .65s}
+.product:hover img,.editorial-card:hover img,.photo-card:hover img{transform:scale(1.07)}
+.product-info{padding:17px}
+.product h3{font-size:19px;font-weight:normal;margin:0 0 8px}
+.product p{font:12px/1.6 Arial;color:var(--muted);min-height:36px}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font:14px Arial;font-weight:bold}
+.add{border:0;background:var(--accent);color:white;padding:10px 13px;transition:.2s}
+.add:hover{filter:brightness(.9)}
+.favorite{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px}
+.banner{display:grid;grid-template-columns:1fr 1fr;background:var(--card)}
+.banner img{width:100%;height:420px;object-fit:cover}
+.banner-content{padding:50px;align-self:center}
+.banner-content h2{font-size:39px;font-weight:normal}
+.banner-content p{font:14px/1.8 Arial;color:var(--muted)}
+.editorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.editorial-card{background:var(--card);border:1px solid var(--line);transition:transform .35s,box-shadow .35s;overflow:hidden}
+.editorial-card img{width:100%;height:220px;object-fit:cover;transition:transform .65s}
+.editorial-card div{padding:20px}
+.editorial-card h3{font-size:22px;font-weight:normal;margin:0 0 10px}
+.editorial-card p{font:13px/1.7 Arial;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:var(--card);padding:30px;text-align:center;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.feature h3{font-size:21px;font-weight:normal}
+.feature p{font:13px/1.7 Arial;color:var(--muted)}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.photo-card{height:250px;position:relative;overflow:hidden}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.photo-card span{position:absolute;bottom:14px;left:14px;background:#211a16c9;color:white;padding:10px;font:11px Arial;letter-spacing:2px}
+.review{background:var(--card);padding:25px;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.review p{font:14px/1.8 Arial;color:var(--muted)}
+.branch-info,.promo-box{max-width:760px;margin:25px auto;background:var(--card);border:1px solid var(--line);padding:25px;text-align:center}
+.promo-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.promo-box input{flex:1;min-width:160px}
+footer{background:#201b18;color:#eee0d2;padding:50px 7%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer p,footer a{font:13px/1.9 Arial;color:#c7b8aa}
+footer a{display:block}
+.cart-panel{position:fixed;right:0;top:0;width:min(420px,100%);height:100dvh;background:var(--card);z-index:40;padding:25px;box-shadow:0 0 40px #0004;transform:translateX(110%);transition:transform .4s cubic-bezier(.22,.8,.3,1);overflow:auto}
+.cart-panel.open{transform:translateX(0)}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:30}
+.overlay.show{display:block}
+.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font:13px Arial}
+.total{font:20px Arial;margin:25px 0}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#0009;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:var(--card);color:var(--text);padding:28px;width:min(480px,100%);max-height:90dvh;overflow:auto;animation:zoomIn .3s ease}
+.modal-box h2{font-weight:normal}
+.modal-close{float:right;background:transparent;border:0;color:var(--text);font-size:25px}
+.modal-box input,.modal-box select,.modal-box textarea{margin:7px 0}
+.admin-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font:13px Arial}
+.hint{font:12px/1.6 Arial;color:var(--muted)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:950px){
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .banner{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr}
+ .photo-grid{grid-template-columns:repeat(2,1fr)}
+ .editorial-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ header{padding:11px 15px;gap:10px}
+ .logo{font-size:23px;letter-spacing:4px}
+ .mobile-menu-btn{display:flex;order:2}
+ .actions{order:3;width:100%;justify-content:space-between}
+ .actions .btn{flex:1;padding:10px 6px;font-size:12px}
+ nav{display:none;order:4;width:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--card);border-top:1px solid var(--line);padding:7px 0}
+ nav.mobile-open{display:flex;animation:fadeIn .25s ease}
+ nav a{padding:14px 8px;border-bottom:1px solid var(--line);font-size:14px}
+ .hero{min-height:490px;padding:45px 22px;background-position:58% center}
+ .hero h1{font-size:clamp(42px,12vw,58px)}
+ .hero p{font-size:14px}
+ section{padding:48px 16px}
+ .section-head h2{font-size:32px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .product img{height:155px}
+ .product-info{padding:11px}
+ .product h3{font-size:16px}
+ .product p{font-size:11px;min-height:48px}
+ .price{font-size:12px}
+ .add{padding:9px 12px}
+ .banner img{height:260px}
+ .banner-content{padding:25px 20px}
+ .banner-content h2{font-size:31px}
+ .features{gap:12px}
+ .editorial-grid{grid-template-columns:1fr;gap:16px}
+ .editorial-card img{height:220px}
+ .photo-grid{gap:9px}
+ .photo-card{height:155px}
+ .catalog-tools{flex-direction:column}
+ .catalog-tools button{width:100%}
+ .promo-box{flex-direction:column}
+ .promo-box input,.promo-box button{width:100%}
+ footer{grid-template-columns:1fr;gap:15px;padding:35px 22px}
+ .cart-panel{width:100%;padding:22px 18px}
+ .modal-box{padding:22px 17px}
+}
+@media(max-width:360px){
+ .products{grid-template-columns:1fr}
+ .product img{height:230px}
+ .hero h1{font-size:39px}
+ .actions .btn{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <a href="#home" class="logo">LAVÉRA<small>BAKERY & PATISSERIE</small></a>
+ <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+ <nav id="mainNav">
+  <a href="#home" onclick="closeMobileMenu()">Главная</a>
+  <a href="#catalog" onclick="closeMobileMenu()">Каталог</a>
+  <a href="#about" onclick="closeMobileMenu()">О нас</a>
+  <a href="#gifts" onclick="closeMobileMenu()">Подарки</a>
+  <a href="#custom" onclick="closeMobileMenu()">Торты</a>
+  <a href="#branches" onclick="closeMobileMenu()">Филиалы</a>
+  <a href="#contact" onclick="closeMobileMenu()">Контакты</a>
+ </nav>
+ <div class="actions">
+  <button class="btn light" onclick="changeLang()" id="langBtn">RU</button>
+  <button class="btn light" onclick="toggleTheme()" id="themeBtn">☾</button>
+  <button class="btn" onclick="openCart()">Корзина <span id="count">0</span></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Handcrafted with love</div>
+  <h1 id="heroTitle">Искусство в каждом кусочке.</h1>
+  <p id="heroText">Изысканные десерты, созданные с любовью к деталям и настоящему вкусу.</p>
+  <a href="#catalog"><button class="btn" id="heroButton">Открыть каталог →</button></a>
+ </div>
+</section>
+
+<section id="catalog">
+ <div class="section-head">
+  <div class="eyebrow">Our collection</div>
+  <h2 id="catalogTitle">Наша коллекция</h2>
+  <p id="catalogDesc">Выберите любимое лакомство</p>
+ </div>
+ <div class="catalog-tools">
+  <input id="searchInput" type="search" placeholder="Найти десерт..." oninput="renderProducts()">
+  <button class="btn light" onclick="toggleFavorites()" id="favButton">♡ Избранное</button>
+ </div>
+ <div class="categories" id="categories"></div>
+ <div class="products" id="products"></div>
+</section>
+
+<section id="custom">
+ <div class="banner">
+  <img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200" alt="Праздничный торт">
+  <div class="banner-content">
+   <div class="eyebrow">Made for your moment</div>
+   <h2>Торт, созданный для вас</h2>
+   <p>Выберите размер, вкус и дату. Мы свяжемся с вами, чтобы обсудить оформление вашего торта.</p>
+   <button class="btn" onclick="openCake()">Заказать индивидуальный торт</button>
+  </div>
+ </div>
+</section>
+
+<section id="gifts">
+ <div class="section-head">
+  <div class="eyebrow">A thoughtful gift</div>
+  <h2>Подарочные наборы</h2>
+  <p>Сладкие комплименты для близких и особенных событий</p>
+ </div>
+ <div class="editorial-grid">
+  <article class="editorial-card">
+   <img loading="lazy" src="https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=900" alt="Шоколад">
+   <div><h3>Шоколадная коллекция</h3><p>Элегантный набор для любителей шоколада.</p><button class="btn" onclick="addGift('Шоколадная коллекция',120000)">Добавить · 120 000 сум</button></div>
+  </article>
+  <article class="editorial-card">
+   <img loading="lazy" src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=900" alt="Макаронс">
+   <div><h3>Французское настроение</h3><p>Ассорти нежных макаронс в подарочной упаковке.</p><button class="btn" onclick="addGift('Французское настроение',95000)">Добавить · 95 000 сум</button></div>
+  </article>
+  <article class="editorial-card">
+   <img loading="lazy" src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=900" alt="Подарок">
+   <div><h3>Сладкий момент</h3><p>Небольшой набор к тёплому поздравлению.</p><button class="btn" onclick="addGift('Сладкий момент',80000)">Добавить · 80 000 сум</button></div>
+  </article>
+ </div>
+</section>
+
+<section id="cafe">
+ <div class="section-head"><div class="eyebrow">Coffee & breakfast</div><h2>Кофе и завтраки</h2><p>Начните день с любимого вкуса</p></div>
+ <div class="features">
+  <div class="feature"><h3>Кофе</h3><p>Эспрессо, капучино и латте.</p></div>
+  <div class="feature"><h3>Завтраки</h3><p>Круассаны, сэндвичи и свежая выпечка.</p></div>
+  <div class="feature"><h3>Десерты</h3><p>Сочетайте напитки с любимыми сладостями.</p></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-head">
+  <div class="eyebrow">Our philosophy</div>
+  <h2>Красота в простоте</h2>
+  <p>Мы верим, что настоящий вкус рождается из качественных ингредиентов, мастерства и внимания к каждой детали.</p>
+ </div>
+ <div class="features">
+  <div class="feature"><h3>Качество</h3><p>Внимательно выбираем ингредиенты для наших десертов.</p></div>
+  <div class="feature"><h3>Мастерство</h3><p>Создаём каждое изделие с заботой и вниманием к деталям.</p></div>
+  <div class="feature"><h3>Эстетика</h3><p>Красивые десерты для особенных моментов.</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="section-head"><div class="eyebrow">Visual stories</div><h2>Галерея LAVÉRA</h2><p>Мир вкуса, текстур и красивых деталей</p></div>
+ <div class="photo-grid">
+  <div class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900" alt="Десерт"><span>ДЕСЕРТЫ</span></div>
+  <div class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900" alt="Торт"><span>ТОРТЫ</span></div>
+  <div class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900" alt="Пончики"><span>ВЫПЕЧКА</span></div>
+  <div class="photo-card"><img loading="lazy" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900" alt="Хлеб"><span>СВЕЖЕСТЬ</span></div>
+ </div>
+</section>
+
+<section id="reviews">
+ <div class="section-head"><div class="eyebrow">Kind words</div><h2>Отзывы гостей</h2><p>Приятные моменты начинаются с маленьких деталей</p></div>
+ <div class="editorial-grid">
+  <div class="review"><h3>★★★★★</h3><p>«Очень красивые десерты и приятная подача. Отличное место для сладкого подарка».</p><strong>Гость LAVÉRA</strong></div>
+  <div class="review"><h3>★★★★★</h3><p>«Заказывали праздничный торт. Красиво оформлен и очень нежный вкус».</p><strong>Гость LAVÉRA</strong></div>
+  <div class="review"><h3>★★★★★</h3><p>«Уютная атмосфера и большой выбор десертов. Обязательно вернёмся».</p><strong>Гость LAVÉRA</strong></div>
+ </div>
+ <p class="hint" style="text-align:center">Демонстрационные отзывы — замени их реальными отзывами покупателей.</p>
+</section>
+
+<section id="branches">
+ <div class="section-head"><div class="eyebrow">Find us</div><h2>Наши филиалы</h2><p>Будем рады видеть вас в LAVÉRA</p></div>
+ <div class="branch-info">
+  <h3>Наманган, Узбекистан</h3>
+  <p>Адрес филиала будет добавлен после подтверждения.</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Namangan+Uzbekistan" target="_blank" rel="noopener">Посмотреть на карте</a>
+ </div>
+</section>
+
+<section id="promo">
+ <div class="section-head"><div class="eyebrow">A little surprise</div><h2>Подарок от LAVÉRA</h2><p>Введи промокод при оформлении заказа</p></div>
+ <div class="promo-box">
+  <input id="promoInput" placeholder="Введите промокод">
+  <button class="btn" onclick="applyPromo()">Применить</button>
+  <span id="promoMessage" class="hint"></span>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="section-head"><div class="eyebrow">Get in touch</div><h2>Свяжитесь с нами</h2><p>Мы будем рады ответить на ваши вопросы</p></div>
+ <div class="features">
+  <div class="feature"><h3>Город</h3><p>Наманган, Узбекистан</p></div>
+  <div class="feature"><h3>Instagram</h3><p>@lavera</p></div>
+  <div class="feature"><h3>Телефон</h3><p>+998 XX XXX XX XX</p></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div><div class="logo">LAVÉRA</div><p>Bakery & Patisserie</p><p>Искусство в каждом кусочке.</p></div>
+ <div><h3>Навигация</h3><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#gifts">Подарки</a><a href="#branches">Филиалы</a></div>
+ <div><h3>Контакты</h3><p>Наманган, Узбекистан</p><p>Instagram: @lavera</p><p>+998 XX XXX XX XX</p><button class="btn light" onclick="openAdmin()">Вход владельца</button></div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cartPanel">
+ <button class="modal-close" onclick="closeCart()">×</button>
+ <h2>Ваша корзина</h2>
+ <div id="cartItems"></div>
+ <div class="total" id="cartTotal">Итого: 0 сум</div>
+ <button class="btn" style="width:100%" onclick="checkout()">Оформить заказ</button>
+ <p class="hint">Демонстрационная корзина. Для реального приёма заказов потребуется сервер.</p>
+</aside>
+
+<div class="modal" id="cakeModal">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeModal('cakeModal')">×</button>
+  <h2>Индивидуальный торт</h2>
+  <form onsubmit="submitCake(event)">
+   <input id="cakeName" placeholder="Ваше имя" required>
+   <input id="cakePhone" type="tel" placeholder="Номер телефона" required>
+   <select id="cakeWeight"><option>1 кг</option><option>1.5 кг</option><option>2 кг</option><option>3 кг</option><option>5 кг</option></select>
+   <select id="cakeTaste"><option>Шоколадный</option><option>Ванильный</option><option>Красный бархат</option><option>Фисташковый</option><option>Ягодный</option></select>
+   <input id="cakeDate" type="date" required>
+   <textarea id="cakeDetails" placeholder="Оформление и пожелания"></textarea>
+   <button class="btn" type="submit" style="width:100%">Отправить заявку</button>
+  </form>
+ </div>
+</div>
+
+<div class="modal" id="orderModal">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeModal('orderModal')">×</button>
+  <h2>Оформление заказа</h2>
+  <form onsubmit="submitOrder(event)">
+   <input id="customerName" placeholder="Ваше имя" required>
+   <input id="customerPhone" type="tel" placeholder="Номер телефона" required>
+   <input id="customerAddress" placeholder="Адрес доставки" required>
+   <textarea id="customerComment" placeholder="Комментарий к заказу"></textarea>
+   <button class="btn" type="submit" style="width:100%">Подтвердить заказ</button>
+  </form>
+ </div>
+</div>
+
+<div class="modal" id="adminModal">
+ <div class="modal-box">
+  <button class="modal-close" onclick="closeModal('adminModal')">×</button>
+  <h2>Панель владельца</h2>
+  <div id="adminLogin">
+   <p>Вход администратора</p>
+   <input id="adminPassword" type="password" placeholder="Пароль">
+   <button class="btn" onclick="loginAdmin()">Войти</button>
+   <p class="hint">Демо-пароль: lavera2026</p>
+  </div>
+  <div id="adminContent" hidden>
+   <h3>Добавить товар</h3>
+   <input id="newTitle" placeholder="Название">
+   <input id="newPrice" type="number" placeholder="Цена в сумах">
+   <input id="newImage" placeholder="URL фото">
+   <select id="newCategory">
+    <option value="cakes">Торты</option>
+    <option value="desserts">Десерты</option>
+    <option value="bakery">Выпечка</option>
+    <option value="drinks">Напитки</option>
+   </select>
+   <button class="btn" onclick="addProduct()">Добавить товар</button>
+   <h3>Товары</h3>
+   <div id="adminProducts"></div>
+   <h3>Заявки</h3>
+   <div id="adminOrders"></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const translations={
+ ru:{
+  hero:'Искусство в каждом кусочке.',
+  heroText:'Изысканные десерты, созданные с любовью к деталям и настоящему вкусу.',
+  heroBtn:'Открыть каталог →',
+  catalog:'Наша коллекция',
+  desc:'Выберите любимое лакомство'
+ },
+ uz:{
+  hero:'Har bir bo‘lakda san’at.',
+  heroText:'Mehr va nafis did bilan tayyorlangan shirinliklar.',
+  heroBtn:'Katalogni ochish →',
+  catalog:'Bizning kolleksiya',
+  desc:'Sevimli shirinligingizni tanlang'
+ },
+ en:{
+  hero:'Art in every bite.',
+  heroText:'Exquisite desserts made with love and attention to detail.',
+  heroBtn:'Explore collection →',
+  catalog:'Our collection',
+  desc:'Choose your favourite treat'
+ }
+};
+
+let lang='ru';
+let currentCategory='all';
+let showOnlyFavorites=false;
+let discount=0;
+let cart=[];
+
+let favorites=JSON.parse(localStorage.getItem('laveraFavorites')||'[]');
+
+let productsData=[
+{id:1,name:'Шоколадный торт',category:'cakes',price:180000,image:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900',description:'Нежный шоколадный бисквит с кремом.'},
+{id:2,name:'Клубничный торт',category:'cakes',price:195000,image:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900',description:'Лёгкий крем и свежая клубника.'},
+{id:3,name:'Макаронс',category:'desserts',price:75000,image:'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=900',description:'Французское миндальное печенье.'},
+{id:4,name:'Круассан',category:'bakery',price:25000,image:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900',description:'Слоёная выпечка с нежной текстурой.'},
+{id:5,name:'Чизкейк',category:'desserts',price:65000,image:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=900',description:'Классический сливочный чизкейк.'},
+{id:6,name:'Шоколадный десерт',category:'desserts',price:55000,image:'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900',description:'Насыщенный вкус шоколада.'},
+{id:7,name:'Свежая выпечка',category:'bakery',price:35000,image:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900',description:'Ароматная выпечка каждый день.'},
+{id:8,name:'Кофе латте',category:'drinks',price:30000,image:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900',description:'Нежный кофе с молочной пеной.'}
+];
+
+const categories=[
+{id:'all',name:'Все'},
+{id:'cakes',name:'Торты'},
+{id:'desserts',name:'Десерты'},
+{id:'bakery',name:'Выпечка'},
+{id:'drinks',name:'Напитки'}
+];
+
+const money=n=>Math.round(n).toLocaleString('ru-RU')+' сум';
+
+function renderCategories(){
+ document.getElementById('categories').innerHTML=categories.map(c=>
+ `<button class="category ${currentCategory===c.id?'active':''}" onclick="setCategory('${c.id}')">${c.name}</button>`
+ ).join('');
+}
+
+function setCategory(id){
+ currentCategory=id;
+ renderCategories();
+ renderProducts();
+}
+
+function renderProducts(){
+ const query=document.getElementById('searchInput').value.toLowerCase();
+ const list=productsData.filter(p=>
+  (currentCategory==='all'||p.category===currentCategory)&&
+  p.name.toLowerCase().includes(query)&&
+  (!showOnlyFavorites||favorites.includes(p.id))
+ );
+
+ document.getElementById('products').innerHTML=list.length?list.map(p=>`
+ <article class="product reveal">
+  <img loading="lazy" src="${p.image}" alt="${p.name}">
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <p>${p.description||''}</p>
+   <div class="product-bottom">
+    <span class="price">${money(p.price)}</span>
+    <div style="display:flex;gap:6px">
+     <button class="favorite" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?'♥':'♡'}</button>
+     <button class="add" onclick="addToCart(${p.id})">+</button>
+    </div>
+   </div>
+  </div>
+ </article>`).join(''):'<p>Товары не найдены.</p>';
+
+ initAnimations();
+}
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.setItem('laveraFavorites',JSON.stringify(favorites));
+ renderProducts();
+}
+
+function toggleFavorites(){
+ showOnlyFavorites=!showOnlyFavorites;
+ document.getElementById('favButton').textContent=showOnlyFavorites?'Показать все':'♡ Избранное';
+ renderProducts();
+}
+
+function addToCart(id){
+ const p=productsData.find(x=>x.id===id);
+ if(!p)return;
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({...p,qty:1});
+ updateCart();
+}
+
+function addGift(name,price){
+ cart.push({id:Date.now(),name,price,qty:1});
+ updateCart();
+ alert('Набор добавлен в корзину');
+}
+
+function updateCart(){
+ document.getElementById('count').textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`
+ <div class="cart-item">
+  <div><strong>${p.name}</strong><br>${money(p.price)} × ${p.qty}</div>
+  <div>
+   <button class="favorite" onclick="changeQty(${p.id},-1)">−</button>
+   <button class="favorite" onclick="changeQty(${p.id},1)">+</button>
+  </div>
+ </div>`).join(''):'<p>Корзина пока пуста.</p>';
+
+ const sum=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ document.getElementById('cartTotal').textContent='Итого: '+money(sum*(1-discount));
+}
+
+function changeQty(id,n){
+ const item=cart.find(p=>p.id===id);
+ if(!item)return;
+ item.qty+=n;
+ if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function openCart(){
+ document.getElementById('cartPanel').classList.add('open');
+ document.getElementById('overlay').classList.add('show');
+}
+
+function closeCart(){
+ document.getElementById('cartPanel').classList.remove('open');
+ document.getElementById('overlay').classList.remove('show');
+}
+
+function applyPromo(){
+ const code=document.getElementById('promoInput').value.trim().toUpperCase();
+ const msg=document.getElementById('promoMessage');
+
+ if(code==='LAVERA10'){
+  discount=.1;
+  msg.textContent='Промокод применён: скидка 10%.';
+  msg.style.color='green';
+ }else{
+  discount=0;
+  msg.textContent='Промокод не найден.';
+  msg.style.color='red';
+ }
+
+ updateCart();
+}
+
+function openCake(){
+ document.getElementById('cakeModal').classList.add('show');
+}
+
+function closeModal(id){
+ document.getElementById(id).classList.remove('show');
+}
+
+function saveOrder(order){
+ const orders=JSON.parse(localStorage.getItem('laveraOrders')||'[]');
+ orders.push({...order,date:new Date().toLocaleString()});
+ localStorage.setItem('laveraOrders',JSON.stringify(orders));
+}
+
+function submitCake(e){
+ e.preventDefault();
+
+ saveOrder({
+  type:'Индивидуальный торт',
+  name:document.getElementById('cakeName').value,
+  phone:document.getElementById('cakePhone').value,
+  weight:document.getElementById('cakeWeight').value,
+  taste:document.getElementById('cakeTaste').value,
+  date:document.getElementById('cakeDate').value,
+  details:document.getElementById('cakeDetails').value
+ });
+
+ closeModal('cakeModal');
+ e.target.reset();
+ alert('Заявка сохранена в этом браузере. Для реальной отправки нужен сервер.');
+}
+
+function checkout(){
+ if(!cart.length){
+  alert('Корзина пуста');
+  return;
+ }
+ closeCart();
+ document.getElementById('orderModal').classList.add('show');
+}
+
+function submitOrder(e){
+ e.preventDefault();
+
+ saveOrder({
+  type:'Заказ из корзины',
+  name:document.getElementById('customerName').value,
+  phone:document.getElementById('customerPhone').value,
+  address:document.getElementById('customerAddress').value,
+  comment:document.getElementById('customerComment').value,
+  items:cart.map(p=>({name:p.name,qty:p.qty,price:p.price})),
+  total:cart.reduce((s,p)=>s+p.price*p.qty,0)*(1-discount)
+ });
+
+ cart=[];
+ discount=0;
+ updateCart();
+ closeModal('orderModal');
+ e.target.reset();
+ alert('Заказ сохранён в этом браузере. Для реального приёма заказов нужен сервер.');
+}
+
+function toggleTheme(){
+ document.body.classList.toggle('dark');
+ localStorage.setItem('laveraTheme',document.body.classList.contains('dark')?'dark':'light');
+ document.getElementById('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';
+}
+
+function changeLang(){
+ const langs=['ru','uz','en'];
+ lang=langs[(langs.indexOf(lang)+1)%langs.length];
+ const t=translations[lang];
+
+ document.getElementById('langBtn').textContent=lang.toUpperCase();
+ document.getElementById('heroTitle').textContent=t.hero;
+ document.getElementById('heroText').textContent=t.heroText;
+ document.getElementById('heroButton').textContent=t.heroBtn;
+ document.getElementById('catalogTitle').textContent=t.catalog;
+ document.getElementById('catalogDesc').textContent=t.desc;
+}
+
+function openAdmin(){
+ document.getElementById('adminModal').classList.add('show');
+}
+
+function loginAdmin(){
+ if(document.getElementById('adminPassword').value!=='lavera2026'){
+  alert('Неверный пароль');
+  return;
+ }
+
+ document.getElementById('adminLogin').hidden=true;
+ document.getElementById('adminContent').hidden=false;
+ renderAdmin();
+}
+
+function addProduct(){
+ const name=document.getElementById('newTitle').value.trim();
+ const price=Number(document.getElementById('newPrice').value);
+ const image=document.getElementById('newImage').value.trim();
+ const category=document.getElementById('newCategory').value;
+
+ if(!name||!price||!image){
+  alert('Заполните все поля');
+  return;
+ }
+
+ productsData.push({
+  id:Date.now(),
+  name,
+  price,
+  image,
+  category,
+  description:'Новый товар LAVÉRA'
+ });
+
+ renderProducts();
+ renderAdmin();
+
+ document.getElementById('newTitle').value='';
+ document.getElementById('newPrice').value='';
+ document.getElementById('newImage').value='';
+}
+
+function deleteProduct(id){
+ productsData=productsData.filter(p=>p.id!==id);
+ renderProducts();
+ renderAdmin();
+}
+
+function renderAdmin(){
+ document.getElementById('adminProducts').innerHTML=productsData.map(p=>`
+ <div class="admin-row">
+  <span>${p.name} — ${money(p.price)}</span>
+  <button onclick="deleteProduct(${p.id})">Удалить</button>
+ </div>`).join('');
+
+ const orders=JSON.parse(localStorage.getItem('laveraOrders')||'[]');
+
+ document.getElementById('adminOrders').innerHTML=orders.length?orders.map(o=>`
+ <div class="admin-row">
+  <span><strong>${o.type}</strong><br>${o.name} · ${o.phone}<br>${o.date}</span>
+ </div>`).join(''):'<p>Заявок пока нет.</p>';
+}
+
+function toggleMobileMenu(){
+ document.getElementById('mainNav').classList.toggle('mobile-open');
+ document.getElementById('mobileMenuBtn').classList.toggle('active');
+}
+
+function closeMobileMenu(){
+ document.getElementById('mainNav').classList.remove('mobile-open');
+ document.getElementById('mobileMenuBtn').classList.remove('active');
+}
+
+let animationObserver;
+
+function initAnimations(){
+ if(!('IntersectionObserver'in window)){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  return;
+ }
+
+ if(!animationObserver){
+  animationObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add('visible');
+     animationObserver.unobserve(entry.target);
+    }
+   });
+  },{threshold:.12});
+ }
+
+ document.querySelectorAll('.reveal:not(.visible)').forEach(el=>animationObserver.observe(el));
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  closeCart();
+  closeMobileMenu();
+  document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'));
+ }
+});
+
+if(localStorage.getItem('laveraTheme')==='dark'){
+ document.body.classList.add('dark');
+ document.getElementById('themeBtn').textContent='☀';
+}
+
+renderCategories();
+renderProducts();
+updateCart();
+
+document.querySelectorAll('main section,.section-head,.feature,.review,.photo-card,.editorial-card,.branch-info').forEach(el=>el.classList.add('reveal'));
+initAnimations();
+</script>
+</body>
+</html>
